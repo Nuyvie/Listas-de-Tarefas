@@ -27,6 +27,11 @@ test('concluir marca a tarefa como concluída', () => {
   expect(regar.concluida).toBe(true);
 });
 
+test('concluir uma tarefa comum devolve null', () => {
+  const luz = new Tarefa({ titulo: 'Pagar a conta de luz' });
+  expect(luz.concluir()).toBe(null);
+});
+
 test.each([
   ['alta', 'Alta'],
   ['media', 'Média'],
