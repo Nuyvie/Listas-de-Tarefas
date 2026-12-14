@@ -81,3 +81,32 @@ test('resumo de uma lista vazia', () => {
   const lista = new ListaDeTarefas();
   expect(lista.resumo(HOJE)).toEqual({ pendentes: 0, atrasadas: 0, concluidas: 0 });
 });
+
+test('a lista recusa duas pendentes com o mesmo título', () => {
+  const lista = new ListaDeTarefas();
+  lista.adicionar(new Tarefa({ titulo: 'Pagar a conta de luz' }));
+  expect(() => lista.adicionar(new Tarefa({ titulo: 'PAGAR A CONTA DE LUZ' }))).toThrow(
+    'Já existe uma tarefa pendente com esse título.',
+  );
+  expect(lista.tarefas.length).toBe(1);
+});
+
+test('o título de uma tarefa concluída pode voltar', () => {
+  const lista = new ListaDeTarefas();
+  lista.adicionar(new Tarefa({ titulo: 'Pagar a conta de luz', concluida: true }));
+  lista.adicionar(new Tarefa({ titulo: 'Pagar a conta de luz' }));
+  expect(lista.tarefas.length).toBe(2);
+});
+
+test('importar pula as tarefas com problema e conta as que entraram', () => {
+  const lista = new ListaDeTarefas();
+  const quantas = lista.importar([
+    { titulo: 'Pagar a conta de luz' },
+    { titulo: '' },
+    { titulo: 'pagar a conta de luz' },
+    { titulo: 'Regar as plantas', prazo: '2026-11-10', frequencia: 'semanal' },
+  ]);
+  expect(quantas).toBe(2);
+  expect(lista.tarefas.length).toBe(2);
+  expect(lista.buscar(2).frequencia).toBe('semanal');
+});

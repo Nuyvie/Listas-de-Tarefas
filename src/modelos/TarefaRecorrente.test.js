@@ -1,3 +1,4 @@
+import ErroDeTarefa from './ErroDeTarefa.js';
 import TarefaRecorrente from './TarefaRecorrente.js';
 
 const HOJE = new Date(2026, 10, 10); // 10 de novembro de 2026 (o mês começa em 0)
@@ -40,4 +41,15 @@ test('a próxima diária vence amanhã', () => {
     frequencia: 'diaria',
   });
   expect(remedio.concluir(HOJE).prazo).toBe('2026-11-11');
+});
+
+test('a recorrente recusa ficar sem prazo', () => {
+  const criar = () => new TarefaRecorrente({ titulo: 'Regar as plantas', frequencia: 'semanal' });
+  expect(criar).toThrow(ErroDeTarefa);
+  expect(criar).toThrow('Tarefa que se repete precisa de prazo.');
+  try {
+    criar();
+  } catch (erro) {
+    expect(erro.campo).toBe('prazo');
+  }
 });

@@ -1,2 +1,9 @@
-// Etapa 4 (E20): a classe ErroDeTarefa, filha do Error, com export default.
-// Os testes dela vão em ErroDeTarefa.test.js, nesta mesma pasta.
+// Etapa 4 (E20). O erro que o app sabe tratar: a mensagem é para a pessoa ler,
+// o campo diz onde a tela mostra a mensagem ('titulo', 'prioridade', 'prazo' ou null).
+export default class ErroDeTarefa extends Error {
+  constructor(mensagem, campo = null) {
+    super(mensagem);
+    this.name = 'ErroDeTarefa';
+    this.campo = campo;
+  }
+}
