@@ -1,49 +1,49 @@
-# Kit da lista de tarefas (Projeto 3)
+# Lista de tarefas
 
-Este é o começo do seu repositório `lista-de-tarefas`. A tela já vem pronta: você escreve as
-regras e as classes em `src/`, com testes no Jest, e a tela usa o que você escreveu.
+Uma lista de tarefas que roda no navegador (Projeto 3 do curso Programador Mobile).
+Cada tarefa tem título, prioridade e prazo. A lista mostra quanto tempo falta, pinta o que
+está atrasado, repete as tarefas semanais e diárias, recusa dados errados com mensagens
+claras, salva tudo no navegador e importa tarefas de exemplo de uma API na internet.
 
-## O que vem pronto
+## Como fica
 
-| Arquivo | O que é |
-|---|---|
-| `package.json` | a ficha do projeto, com o script `test` e o Jest |
-| `package-lock.json` | a versão exata de cada pacote, para todos instalarem as mesmas |
-| `babel.config.json` | deixa o Jest entender `import` e `export` |
-| `serve.json` | avisa ao navegador que busque sempre a versão nova dos seus arquivos |
-| `web/` | a tela pronta: `index.html`, `estilo.css` e `tela.js`. Não precisa mexer |
-| `src/utils/datas.js` | as datas do kit: `diasAte`, `somarDias`, `paraPrazo` e `ehDataValida` |
-| `src/utils/datas.test.js` | os testes das datas do kit, que já passam |
-| os outros arquivos de `src/` | vazios, com um comentário dizendo a etapa e o que entra em cada um |
+No computador:
 
-## Primeiros passos
+![a lista no computador](docs/computador.png)
 
-1. Descompacte, renomeie a pasta para `lista-de-tarefas` e abra no VS Code (`code .`)
-2. No terminal, `npm install`
-3. `npm test`: os testes das datas do kit passam
-4. Crie o `.gitignore` com a linha `node_modules/`
-5. `git init`, o primeiro commit e o repositório **público** `lista-de-tarefas` no GitHub
-6. `npx serve .` e abra `http://localhost:3000/web/` no navegador
+No celular:
 
-Não abra o `index.html` com dois cliques: pelo endereço `file://`, o navegador não importa os
-arquivos de `src/`. Use sempre o `npx serve .`, rodado na pasta do `package.json`.
+![a lista no celular](docs/celular.png)
 
-## A tela
-
-A tela cresce com o projeto. Até a etapa 1, ela mostra só o que falta. Com as funções de
-`src/regras/prazos.js`, aparecem as tarefas de demonstração. Com a classe `Tarefa`, o botão
-Concluir funciona. Com a `ListaDeTarefas`, funcionam o formulário, o Remover e a tarefa que se
-repete. Depois vêm as mensagens de erro, o salvamento e as tarefas de exemplo da internet.
-
-No fim da página, a lista **O que a página usa** confere cada função e cada classe com os exemplos
-do enunciado e diz o que ainda falta. Salvou um arquivo? Recarregue a página.
-
-## Comandos
+## Como rodar
 
 ```bash
-npm test        # os testes do Jest
-npx serve .     # a tela no navegador, em http://localhost:3000/web/
+npm install
+npx serve .
 ```
 
-O enunciado completo, com as etapas e a rubrica, está na página do curso, em **Projetos**. Na
-etapa 6, troque este arquivo pelo README do seu projeto.
+Depois, abra `http://localhost:3000/web/` no navegador.
+
+## Como testar
+
+```bash
+npm test
+```
+
+Os testes não usam a internet nem o `localStorage` de verdade: eles passam um armazenamento
+de mentira e uma busca de mentira para as funções.
+
+## O que cada arquivo de `src/` faz
+
+| Arquivo | O que faz |
+| --- | --- |
+| `utils/datas.js` | As contas com datas (vem pronto no kit) |
+| `regras/prazos.js` | `pesoDaPrioridade`, `situacaoDoPrazo`, `proximoPrazo` e `textoDoPrazo` |
+| `modelos/Tarefa.js` | A classe `Tarefa`: guarda os dados, confere se estão certos e responde sobre prioridade e prazo |
+| `modelos/TarefaRecorrente.js` | Uma `Tarefa` que se repete; ao concluir, devolve a próxima |
+| `modelos/ListaDeTarefas.js` | A lista: adiciona, busca, conclui, remove, importa e faz o resumo; também tem o `criarTarefa` |
+| `modelos/ErroDeTarefa.js` | O erro do app, com a mensagem e o campo onde a tela a mostra |
+| `servicos/armazenamento.js` | `salvarTarefas` e `carregarTarefas`, com `esperar` e a `CHAVE` |
+| `servicos/exemplos.js` | `buscarExemplos` e `converterTodo`: traz as tarefas pendentes da API DummyJSON |
+
+A tela (`web/`) é a do kit e não foi alterada.
